@@ -1,6 +1,6 @@
 # Stack technique & installation
 
-> Section [[Developpeurs-Structure-du-projet|Développeurs]]. Voir aussi [[Developpeurs-Contribuer]] pour les conventions de contribution.
+> Section [[Developpeurs/Structure-du-projet|Développeurs]]. Voir aussi [[Developpeurs/Contribuer]] pour les conventions de contribution.
 
 Application web Symfony pour la gestion d'un orchestre/fanfare (les "Binioufous") : inscriptions des membres, validation des adhésions, gestion des rôles (admin, comptable, membre...), gestion des instruments, bibliothèque musicale (morceaux/artistes) et pages vitrines (accueil, histoire, planning).
 
@@ -18,8 +18,8 @@ Application web Symfony pour la gestion d'un orchestre/fanfare (les "Binioufous"
 - **Symfony AssetMapper** (natif, zéro build Node en prod) : remplace Webpack Encore depuis la migration du 2026-08-05. Dépendances JS déclarées dans `importmap.php`, installées via `php bin/console importmap:require`, servies avec URL versionnée (hash) directement par Symfony.
 - **jQuery** `~3.6`, **Bootstrap** `^4.6` (+ `popper.js` `^1.16`), versions **épinglées explicitement** : `importmap:require bootstrap` résout par défaut la dernière version (Bootstrap 5, incompatible avec le code existant en syntaxe `data-toggle`/v4)
 - **Three.js** `0.128.0`, épinglé aussi : le code utilise des API anciennes (`PlaneBufferGeometry`, `sRGBEncoding`...) supprimées dans les versions récentes. Rendu 3D pour la mascotte et les pages story/schedule (modèles `.gltf`)
-- **wavesurfer.js** `6.6.4` (épinglé, chargé en CDN), pas géré par AssetMapper. Même piège que Bootstrap/Three.js : sans version, unpkg résout la dernière release (7.x, réécriture complète en modules ES). Détail dans [[Developpeurs-Notes-Techniques]]
-- **Font Awesome** retiré le 2026-08-11, **Remixicon** (icônes navbar + desk/admin). Voir [[Developpeurs-Style-UI]]
+- **wavesurfer.js** `6.6.4` (épinglé, chargé en CDN), pas géré par AssetMapper. Même piège que Bootstrap/Three.js : sans version, unpkg résout la dernière release (7.x, réécriture complète en modules ES). Détail dans [[Developpeurs/Notes-Techniques]]
+- **Font Awesome** retiré le 2026-08-11, **Remixicon** (icônes navbar + desk/admin). Voir [[Developpeurs/Style-UI]]
 - **Google Fonts** : `Bungee` pour la navbar principale ; `VT323` + `IBM Plex Mono` pour le thème terminal rétro de la minisite Histoire, propre à cette page
 - Fichiers binaires (`.gltf`, `.mp4`, `.png`) référencés depuis du JS vanilla via `window.BB_ASSETS` (objet injecté dans `base.html.twig`) : AssetMapper ne sert que les URLs hashées exactes, pas les chemins logiques bruts
 
@@ -78,7 +78,7 @@ Application web Symfony pour la gestion d'un orchestre/fanfare (les "Binioufous"
 └── phpunit.xml.dist
 ```
 
-Voir aussi [[Developpeurs-Structure-du-projet]] pour l'architecture (modèle de données, sécurité) et les gotchas transverses.
+Voir aussi [[Developpeurs/Structure-du-projet]] pour l'architecture (modèle de données, sécurité) et les gotchas transverses.
 
 ## Installation
 

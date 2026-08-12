@@ -1,6 +1,6 @@
 # Rôles utilisateurs (référence technique)
 
-> Section [[Developpeurs-Structure-du-projet|Développeurs]]. Voir aussi [[Developpeurs-Securite]] pour le détail technique de `access_control`, et [[Utilisateurs-Roles]] pour la version côté utilisateur·rice.
+> Section [[Developpeurs/Structure-du-projet|Développeurs]]. Voir aussi [[Developpeurs/Securite]] pour le détail technique de `access_control`, et [[Utilisateurs/Roles]] pour la version côté utilisateur·rice.
 
 Référence à jour (2026-08-11) de tous les rôles, de ce que chacun donne accès à faire, et de comment un compte peut cumuler plusieurs rôles.
 

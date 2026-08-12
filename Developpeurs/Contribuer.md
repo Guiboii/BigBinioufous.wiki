@@ -1,10 +1,10 @@
 # Contribuer à BigBinioufous
 
-> Section [[Developpeurs-Structure-du-projet|Développeurs]].
+> Section [[Developpeurs/Structure-du-projet|Développeurs]].
 
 ## Installation
 
-Voir [[Developpeurs-Stack-et-Installation]] pour l'installation complète (PHP, Node, base de données).
+Voir [[Developpeurs/Stack-et-Installation]] pour l'installation complète (PHP, Node, base de données).
 
 ## Conventions
 
@@ -29,7 +29,7 @@ Voir [[Developpeurs-Stack-et-Installation]] pour l'installation complète (PHP, 
 
   Un template de commit est configuré localement (`.gitmessage`), affiché automatiquement à chaque `git commit`.
 
-- Roadmap et priorités : voir [[Developpeurs-Roadmap]].
+- Roadmap et priorités : voir [[Developpeurs/Roadmap]].
 - Branches : `main_2026` sert de branche principale de travail (pas de droits de push direct sur `master` pour tou·te·s les contributeur·rice·s) ; la CI cible `main_2026` **et** `master`.
 
 ## Contributeurs

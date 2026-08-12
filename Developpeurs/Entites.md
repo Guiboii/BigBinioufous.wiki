@@ -1,6 +1,6 @@
 # Modèle de données (entités Doctrine)
 
-> Section [[Developpeurs-Structure-du-projet|Développeurs]].
+> Section [[Developpeurs/Structure-du-projet|Développeurs]].
 
 Toutes les entités sont dans `src/Entity/`, mappées avec des attributs PHP natifs Doctrine ORM (`#[ORM\Entity]`, `#[ORM\Column]`...). Migré depuis les annotations docblock lors de l'upgrade Symfony 6.4.
 
@@ -17,13 +17,13 @@ Membre du site. Implémente `UserInterface` (Symfony Security).
 | `nickname`, `city`, `country`, `gender`, `birth`, `picture` | string/date | Profil |
 | `slug` | string | Généré automatiquement depuis prénom+nom (`initializeSlug`, `@PrePersist`/`@PreUpdate`) |
 | `validation` | bool | Compte validé par un admin ou non |
-| `wish` | string | Rôle souhaité à l'inscription. Seulement 3 valeurs possibles en pratique (`RegistrationType`) : `Binioufous`, `Member`, `Simple`. `Administrator`/`Accountant` ne sont jamais un `wish` : ces 2 rôles s'obtiennent uniquement par promotion manuelle d'un admin, cf. [[Developpeurs-Roles]] |
+| `wish` | string | Rôle souhaité à l'inscription. Seulement 3 valeurs possibles en pratique (`RegistrationType`) : `Binioufous`, `Member`, `Simple`. `Administrator`/`Accountant` ne sont jamais un `wish` : ces 2 rôles s'obtiennent uniquement par promotion manuelle d'un admin, cf. [[Developpeurs/Roles]] |
 | `instrument` | `Instrument` | Relation ManyToOne |
 | `roles` | `Collection<Role>` | Relation ManyToMany (côté inverse, `mappedBy="users"`) |
 | `createdAt` | datetime | Rempli automatiquement (`@PrePersist`) |
 
 Points clés :
-- `getRoles()` retourne les titres des `Role` liés **plus** `ROLE_USER`, toujours ajouté en dur : voir [[Developpeurs-Roles]].
+- `getRoles()` retourne les titres des `Role` liés **plus** `ROLE_USER`, toujours ajouté en dur : voir [[Developpeurs/Roles]].
 - `getPassword()` retourne `hash`, `getUsername()` retourne `email` (contrat `UserInterface` de Symfony 5).
 - `getSalt()` et `eraseCredentials()` sont vides (bcrypt gère le salage, pas de credential en clair à effacer).
 
@@ -37,7 +37,7 @@ Rôle applicatif, indépendant des constantes `ROLE_*` de Symfony (stocké en ba
 | `description` | string : ex. `Administrator` (utilisé pour retrouver le rôle depuis le champ `wish` de `User`) |
 | `users` | `Collection<User>` : côté propriétaire de la relation ManyToMany |
 
-Voir [[Developpeurs-Roles]] pour le détail des rôles existants et leurs droits.
+Voir [[Developpeurs/Roles]] pour le détail des rôles existants et leurs droits.
 
 ## `Instrument`
 

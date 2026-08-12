@@ -1,6 +1,6 @@
 # Composants réutilisables
 
-> Section [[Developpeurs-Structure-du-projet|Développeurs]]. Voir aussi [[Developpeurs-Style-UI]] pour les conventions frontend générales.
+> Section [[Developpeurs/Structure-du-projet|Développeurs]]. Voir aussi [[Developpeurs/Style-UI]] pour les conventions frontend générales.
 
 ## `form-dialog`
 
@@ -46,7 +46,7 @@ Le composant inclut :
 
 Le contenu du formulaire (ici `join/login.html.twig`) doit contenir uniquement les champs du formulaire, pas les balises `<form>`/`<h2>`/bouton fermer qui sont générées par le composant.
 
-**Piège lié à ce pattern** : un template destiné à être inclus dans une page qui étend déjà `base.html.twig` ne doit jamais lui-même `extends` un document Twig complet (`base.html.twig`/`popup.html.twig`). Bug rencontré sur `/join` avant l'introduction de ce composant : voir [[Developpeurs-Notes-Techniques]], section "Un seul importmap par page".
+**Piège lié à ce pattern** : un template destiné à être inclus dans une page qui étend déjà `base.html.twig` ne doit jamais lui-même `extends` un document Twig complet (`base.html.twig`/`popup.html.twig`). Bug rencontré sur `/join` avant l'introduction de ce composant : voir [[Developpeurs/Notes-Techniques]], section "Un seul importmap par page".
 
 ### Gestion JavaScript
 

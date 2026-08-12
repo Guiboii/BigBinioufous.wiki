@@ -1,6 +1,6 @@
 # Mobile vs ordinateur
 
-> Section [[Utilisateurs-Fonctionnalites|Utilisateur·rice·s]]. Le site a été pensé d'abord pour l'ordinateur (grandes scènes 3D), avec des adaptations dédiées pour le mobile plutôt qu'un simple redimensionnement. Captures d'écran comparatives : [[Utilisateurs-Captures-Ecran]].
+> Section [[Utilisateurs/Fonctionnalites|Utilisateur·rice·s]]. Le site a été pensé d'abord pour l'ordinateur (grandes scènes 3D), avec des adaptations dédiées pour le mobile plutôt qu'un simple redimensionnement. Captures d'écran comparatives : [[Utilisateurs/Captures-Ecran]].
 
 ## Pourquoi des versions différentes
 

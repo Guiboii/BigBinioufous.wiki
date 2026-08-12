@@ -8,21 +8,21 @@ Le wiki est organisé en deux parties, selon ce que tu cherches.
 
 Tu utilises le site (membre, administrateur·rice, comptable...) et tu veux savoir comment il fonctionne.
 
-- [[Utilisateurs-Fonctionnalites]] : tour des pages et fonctionnalités
-- [[Utilisateurs-Roles]] : qui peut faire quoi, comment obtenir un rôle
-- [[Utilisateurs-Captures-Ecran]] : aperçu visuel des pages
-- [[Utilisateurs-Mobile-vs-Ordinateur]] : ce qui change entre mobile et ordinateur
+- [[Utilisateurs/Fonctionnalites]] : tour des pages et fonctionnalités
+- [[Utilisateurs/Roles]] : qui peut faire quoi, comment obtenir un rôle
+- [[Utilisateurs/Captures-Ecran]] : aperçu visuel des pages
+- [[Utilisateurs/Mobile-vs-Ordinateur]] : ce qui change entre mobile et ordinateur
 
 ## 💻 Développeur·se·s
 
 Tu contribues au code du projet.
 
-- [[Developpeurs-Stack-et-Installation]] : stack technique, installation, lancer en local
-- [[Developpeurs-Structure-du-projet]] : architecture générale
-- [[Developpeurs-Roles]] · [[Developpeurs-Entites]] · [[Developpeurs-Controleurs]] · [[Developpeurs-Formulaires]] · [[Developpeurs-Securite]] · [[Developpeurs-Composants]] · [[Developpeurs-Style-UI]] · [[Developpeurs-I18n]] : documentation par domaine
-- [[Developpeurs-Notes-Techniques]] : gotchas transverses (AssetMapper, cadrage 3D, CI)
-- [[Developpeurs-Contribuer]] : conventions de contribution
-- [[Developpeurs-Roadmap]] : où en est le projet
+- [[Developpeurs/Stack-et-Installation]] : stack technique, installation, lancer en local
+- [[Developpeurs/Structure-du-projet]] : architecture générale
+- [[Developpeurs/Roles]] · [[Developpeurs/Entites]] · [[Developpeurs/Controleurs]] · [[Developpeurs/Formulaires]] · [[Developpeurs/Securite]] · [[Developpeurs/Composants]] · [[Developpeurs/Style-UI]] · [[Developpeurs/I18n]] : documentation par domaine
+- [[Developpeurs/Notes-Techniques]] : gotchas transverses (AssetMapper, cadrage 3D, CI)
+- [[Developpeurs/Contribuer]] : conventions de contribution
+- [[Developpeurs/Roadmap]] : où en est le projet
 
 ---
 
