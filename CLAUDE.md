@@ -20,12 +20,12 @@ GitHub wiki (moteur Gollum) supporte les sous-dossiers : le titre affiché d'une
 ### Racine
 - `Home.md` : page d'entrée, présentation courte + liens vers les 2 sections
 - `_Sidebar.md` : nav persistante (prise en charge automatiquement par GitHub wiki)
-- `images/` : captures d'écran référencées par `Utilisateurs/Captures-Ecran.md` (chemin relatif `../images/...` depuis ce sous-dossier)
+- Pas de dossier `images/` : captures retirées le 2026-08-12 (voir section dédiée plus bas)
 
 ### `Utilisateurs/`
 - `Fonctionnalites.md` : tour des fonctionnalités (accueil, histoire, planning, musique, rejoindre/inscription, espace membre "Dossiers", administration, comptabilité)
 - `Roles.md` : rôles utilisateurs en langage non technique (adapté de `doc/role.md`)
-- `Captures-Ecran.md` : galerie de captures (images dans `images/` à la racine de ce repo)
+- `Captures-Ecran.md` : liste de TODO (une case à cocher par page à recapturer), plus de galerie pour l'instant, voir plus bas
 - `Mobile-vs-Ordinateur.md` : différences d'affichage/comportement mobile vs desktop
 
 ### `Developpeurs/`
@@ -43,18 +43,11 @@ GitHub wiki (moteur Gollum) supporte les sous-dossiers : le titre affiché d'une
 - `Contribuer.md` : `.github/CONTRIBUTING.md` (contributeurs, conventions)
 - `Roadmap.md` : résumé des phases de `ROADMAP.md` (pas de copie intégrale, dérive trop vite) + renvoi vers le fichier source pour le détail
 
-## Captures d'écran retenues — FAIT, copiées dans `images/` de ce repo
+## Captures d'écran — RETIRÉES le 2026-08-12
 
-Vérifiées une par une (beaucoup de noms trompeurs dans `.playwright-mcp/` : `final-hub.png`/`navbar-desktop.png`/`hub.png` sont en fait l'espace membre connecté, pas la page d'accueil publique ; `event-admin-index-fixed.png` date du 2026-08-10, **avant** la refonte de la navbar admin du 2026-08-11, écarté car plus représentatif). Liste finale effectivement utilisée :
-- Accueil : `home-mobile-320-recheck.png` (mobile uniquement, pas de capture desktop dédiée trouvée dans le dossier source)
-- Histoire : `desktop-embedded-check.png` (scène 3D + fenêtre terminal desktop), `story-mobile-320-recheck.png` (mobile, avec la mini-navbar `.site-nav`)
-- Planning : `schedule-desktop-final.png`, `schedule-mobile-final2.png`
-- Musique : `music-verylast.png` (desktop), `music-mobile-final.png` (mobile)
-- Rejoindre/Inscription : `join-desktop-final.png`, `join-mobile-iconsonly.png`, `register-yes.png`/`register-no.png` (carte "déjà adhérent·e ?")
-- Navbar mobile espace membre : `final-mobile-closed.png` / `final-mobile-open.png`
-- Espace membre "Dossiers" : `final-files-desktop.png`, `final-files-mobile.png`
-- Administration : `desk-tables-full.png` (tableaux membres par rôle)
-- Accessibilité : `cvd-deuteranopia.png` (exemple de simulation daltonisme)
+Une première sélection de 17 captures avait été copiée depuis `.playwright-mcp/*.png` (screenshots de sessions de debug du repo principal) dans `images/` de ce repo, avec une galerie complète sur `Utilisateurs/Captures-Ecran.md`. Jugées plus à jour avec l'état actuel du site (demande explicite de l'utilisatrice) : images mises à la corbeille (`trash-put`), dossier `images/` supprimé, galerie remplacée par une liste de TODO (une case par page/variante à recapturer, cf. `Utilisateurs/Captures-Ecran.md`).
+
+**À refaire** : capturer directement depuis l'application réelle (Playwright ou autre) plutôt que de recycler d'anciens screenshots de debug, dont les noms de fichiers se sont révélés trompeurs la 1re fois (ex. `final-hub.png` était en fait l'espace membre connecté, pas l'accueil public — vérifier visuellement chaque capture avant de l'utiliser, ne pas se fier au nom de fichier).
 
 ## État constaté avant cette session
 
