@@ -1,6 +1,6 @@
 # Rôles utilisateurs
 
-> Section [[Utilisateurs/Fonctionnalites|Utilisateur·rice·s]]. Version pour s'y retrouver côté utilisation du site. Le détail technique (routes, code) est dans [[Developpeurs/Roles]].
+> Section [[Utilisateur·rice·s|Fonctionnalites]]. Version pour s'y retrouver côté utilisation du site. Le détail technique (routes, code) est dans [[Roles-Techniques]].
 
 Sur le site des Binioufous, un compte peut avoir plusieurs rôles en même temps : ce ne sont pas des statuts exclusifs, mais des permissions qui s'additionnent. Par exemple, une personne peut être à la fois administratrice **et** Binioufous.
 

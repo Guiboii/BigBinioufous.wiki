@@ -1,6 +1,6 @@
 # Modèle de données (entités Doctrine)
 
-> Section [[Developpeurs/Structure-du-projet|Développeurs]].
+> Section [[Développeurs|Structure-du-projet]].
 
 Toutes les entités sont dans `src/Entity/`, mappées avec des attributs PHP natifs Doctrine ORM (`#[ORM\Entity]`, `#[ORM\Column]`...).
 
@@ -19,7 +19,7 @@ Membre du site. Implémente `UserInterface` + `TwoFactorInterface` (scheb/2fa-bu
 | `firstName`, `lastName`, `city`, `country`, `gender`, `birth`, `picture`, `instrument`, `otherInstrumentDetail` | string/date/relation | Profil, tous facultatifs, complétés après coup sur `/desk/profile` |
 | `imageRightsConsent` | bool | Consentement droit à l'image (photo de profil), ajouté récemment : penser à `doctrine:schema:update` sur une base locale ancienne (colonne absente sinon, 500 `could not find driver`/`column not found`) |
 | `slug` | string | Généré depuis prénom+nom (ou pseudo si pas de nom saisi) |
-| `validation` | bool | Compte validé par un admin ou non. Ne bloque **pas** la connexion elle-même (juste un bandeau sur `/desk`), cf. [[Developpeurs/Securite]] |
+| `validation` | bool | Compte validé par un admin ou non. Ne bloque **pas** la connexion elle-même (juste un bandeau sur `/desk`), cf. [[Securite]] |
 | `memberCardNumber` | string, nullable | Laissé en base pour ne pas perdre de données, plus utilisé dans aucun formulaire |
 | `roles` | `Collection<Role>` | ManyToMany, côté inverse (`mappedBy: 'users'`) |
 | `instrument` | `Instrument`, nullable | ManyToOne |
@@ -29,13 +29,13 @@ Membre du site. Implémente `UserInterface` + `TwoFactorInterface` (scheb/2fa-bu
 | `createdAt` | datetime | Rempli automatiquement |
 
 Points clés :
-- `getRoles()` retourne uniquement les titres des `Role` réellement liés (pas de rôle injecté en dur) : un compte sans rôle métier renvoie un tableau vide, `/desk` n'exige qu'un compte authentifié (`IS_AUTHENTICATED_FULLY`). Voir [[Developpeurs/Roles]].
+- `getRoles()` retourne uniquement les titres des `Role` réellement liés (pas de rôle injecté en dur) : un compte sans rôle métier renvoie un tableau vide, `/desk` n'exige qu'un compte authentifié (`IS_AUTHENTICATED_FULLY`). Voir [[Roles-Techniques]].
 - `isTotpAuthenticationEnabled()` (interface scheb/2fa) renvoie `null !== totpSecret` : la 2FA est optionnelle côté compte même pour un `ROLE_ADMIN`, tant qu'un secret n'a pas été enregistré depuis `/desk/profile/2fa`.
 - `getPassword()` retourne `hash`, `getUserIdentifier()` retourne `email`.
 
 ## `Role`
 
-Rôle applicatif (stocké en base). **3 seuls rôles existent** : `ROLE_ADMIN`, `ROLE_COMPTA`, `ROLE_BINIOUFOUS`. Voir [[Developpeurs/Roles]] pour le détail des droits et l'historique des rôles retirés (`ROLE_MEMBER`, `ROLE_SIMPLE`, `ROLE_USER`).
+Rôle applicatif (stocké en base). **3 seuls rôles existent** : `ROLE_ADMIN`, `ROLE_COMPTA`, `ROLE_BINIOUFOUS`. Voir [[Roles-Techniques]] pour le détail des droits et l'historique des rôles retirés (`ROLE_MEMBER`, `ROLE_SIMPLE`, `ROLE_USER`).
 
 | Champ | Type |
 |---|---|
@@ -223,7 +223,7 @@ DTO de formulaire (non mappé Doctrine) pour le changement de mot de passe.
 | `newPassword` | |
 | `confirmPassword` | |
 
-⚠️ Bug existant (`LoginController::updatePassword`) : si `password_verify` échoue, le bloc `if` correspondant est vide, aucun message d'erreur affiché, retombe silencieusement sur le formulaire. Voir [[Developpeurs/Controleurs]].
+⚠️ Bug existant (`LoginController::updatePassword`) : si `password_verify` échoue, le bloc `if` correspondant est vide, aucun message d'erreur affiché, retombe silencieusement sur le formulaire. Voir [[Controleurs]].
 
 ## Schéma des relations (simplifié)
 
@@ -253,4 +253,4 @@ CarpoolOffer ──ManyToMany──> User (passengers)
 
 Génère un jeu de données de démo (Faker, locale `FR-fr`) : 3 rôles, 9 instruments, 1 super-admin (`guibrouille@gmail.com` / `password`) + 1 admin rapide de test (`admin@admin.com` / `admin`), 20 comptes en attente de validation, 10 comptes "simples" déjà validés (tous mot de passe `password`), 5 artistes et 10 morceaux de setlist (sans fichier audio ni dossier lié : un titre seul est un état normal), le planning complet de la saison 2026-2027.
 
-À charger sur une base locale vide : `php bin/console doctrine:fixtures:load`. Sur une base existante dont le schéma a dérivé (colonne manquante après un `git pull`), lancer d'abord `php bin/console doctrine:schema:update --dump-sql` puis `--force --complete` (les migrations Doctrine sont fragiles sur la base locale, cf. [[Developpeurs/Roadmap]] "dette technique").
+À charger sur une base locale vide : `php bin/console doctrine:fixtures:load`. Sur une base existante dont le schéma a dérivé (colonne manquante après un `git pull`), lancer d'abord `php bin/console doctrine:schema:update --dump-sql` puis `--force --complete` (les migrations Doctrine sont fragiles sur la base locale, cf. [[Roadmap]] "dette technique").

@@ -1,6 +1,6 @@
 # Sécurité / authentification (`config/packages/security.yaml`)
 
-> Section [[Developpeurs/Structure-du-projet|Développeurs]]. Voir aussi [[Developpeurs/Roles]] pour le détail métier par rôle et [[Developpeurs/Controleurs]] pour les routes.
+> Section [[Développeurs|Structure-du-projet]]. Voir aussi [[Roles-Techniques]] pour le détail métier par rôle et [[Controleurs]] pour les routes.
 
 Mise à jour 2026-09-12 : ajout de la 2FA (`ROLE_ADMIN`), du gestionnaire d'accès refusé, et des 5 règles `access_control` mortes visant l'ancien `/music/*` (retirées le 2026-08-17, fusion du gestionnaire de fichiers).
 
@@ -8,25 +8,25 @@ Mise à jour 2026-09-12 : ajout de la 2FA (`ROLE_ADMIN`), du gestionnaire d'acc�
 - **Mot de passe** : hasher `bcrypt` sur `App\Entity\User`.
 - **Firewall `main`** : `form_login` (`login_path`/`check_path` pointent tous les deux vers la route `join`, donc `/join`), redirection par défaut vers `desk` après connexion. Logout sur `/logout` → redirige vers `home`.
 - **Anti brute-force** (`login_throttling`) : 5 tentatives / 15 minutes, par IP+identifiant **et** par IP seule (empêche de contourner la 1re limite en variant l'email). Natif Symfony (security-http + rate-limiter), rien à configurer à la main dans `rate_limiter.yaml` pour celui-ci.
-- **2FA** (`two_factor`, scheb/2fa-bundle + scheb/2fa-totp) : réservée aux comptes `ROLE_ADMIN` (accès le plus sensible : membres, finances), optionnelle côté compte (`User::isTotpAuthenticationEnabled()`, `null !== totpSecret`) : un admin nouvellement créé n'est pas bloqué tant qu'il n'a pas configuré son application d'authentification depuis `/desk/profile/2fa`. Chemins par défaut du bundle (`/2fa`, `/2fa_check`), CSRF activé, désactivée en environnement `dev`. Voir `TwoFactorController` dans [[Developpeurs/Controleurs]].
-- **`access_control`** (seule couche de contrôle d'accès basée sur les rôles pour la plupart des routes ; quelques contrôleurs vérifient en plus en dur, voir [[Developpeurs/Controleurs]] pour lesquels), dans l'ordre (le premier qui matche gagne) :
+- **2FA** (`two_factor`, scheb/2fa-bundle + scheb/2fa-totp) : réservée aux comptes `ROLE_ADMIN` (accès le plus sensible : membres, finances), optionnelle côté compte (`User::isTotpAuthenticationEnabled()`, `null !== totpSecret`) : un admin nouvellement créé n'est pas bloqué tant qu'il n'a pas configuré son application d'authentification depuis `/desk/profile/2fa`. Chemins par défaut du bundle (`/2fa`, `/2fa_check`), CSRF activé, désactivée en environnement `dev`. Voir `TwoFactorController` dans [[Controleurs]].
+- **`access_control`** (seule couche de contrôle d'accès basée sur les rôles pour la plupart des routes ; quelques contrôleurs vérifient en plus en dur, voir [[Controleurs]] pour lesquels), dans l'ordre (le premier qui matche gagne) :
   - `^/admin` → `ROLE_ADMIN`
   - `^/desk/files/music` → `ROLE_BINIOUFOUS` ou `ROLE_ADMIN`
   - `^/desk/files/admin` → `ROLE_ADMIN`
   - `^/desk/files/accounting` → `ROLE_COMPTA` ou `ROLE_ADMIN`
   - `^/desk/files/other` → `ROLE_BINIOUFOUS` ou `ROLE_ADMIN` (lecture ; l'écriture est réservée `ROLE_ADMIN` seul via `FolderWriteVoter`, 1er espace où lecture et écriture divergent)
   - `^/desk/notes` → `ROLE_ADMIN` ou `ROLE_COMPTA`
-  - `^/desk` → `IS_AUTHENTICATED_FULLY` (couvre tout le reste de `/desk`, y compris le hub `/desk/files`). Attribut Symfony natif évalué sur le token d'authentification, pas un rôle : un compte sans aucun rôle métier (`getRoles()` vide) passe cette règle normalement, authentification et rôles sont deux notions distinctes pour l'`AuthorizationChecker`. Voir [[Developpeurs/Roles]] "Historique : les rôles retirés".
+  - `^/desk` → `IS_AUTHENTICATED_FULLY` (couvre tout le reste de `/desk`, y compris le hub `/desk/files`). Attribut Symfony natif évalué sur le token d'authentification, pas un rôle : un compte sans aucun rôle métier (`getRoles()` vide) passe cette règle normalement, authentification et rôles sont deux notions distinctes pour l'`AuthorizationChecker`. Voir [[Roles-Techniques]] "Historique : les rôles retirés".
   - Tout le reste (`/`, `/music`, `/story`, `/schedule`, `/join`, `/login`, `/register`, `/contact`...) : public, aucune règle de rôle. `/music` n'a plus de route d'écriture depuis la fusion du gestionnaire de fichiers (2026-08-13) : gérer la setlist passe désormais par `/desk/files/music/setlist` (`SetlistController`), déjà couvert par la règle `^/desk/files/music` ci-dessus. 5 règles `^/music/*` (write, réservées `ROLE_ADMIN`/`ROLE_BINIOUFOUS`) visant l'ancien `TrackController`/`VoiceController` ont été retirées de `security.yaml` le 2026-08-17, devenues mortes après cette fusion.
 
-  Détail métier complet (qui a accès à quoi, comment un rôle est obtenu, comportement des comptes multi-rôles) : [[Developpeurs/Roles]].
+  Détail métier complet (qui a accès à quoi, comment un rôle est obtenu, comportement des comptes multi-rôles) : [[Roles-Techniques]].
 
 - **`access_denied_handler`** (`App\Security\AppAccessDeniedHandler`, 2026-09-12) : un compte connecté qui déclenche une `AccessDeniedException` (rôle insuffisant, `access_control` ou `denyAccessUnlessGranted`) est redirigé vers `/desk` avec un message flash plutôt que de voir la page 403 brute de Symfony. Un visiteur anonyme n'atteint jamais ce handler : le firewall `form_login` le redirige vers `/join` avant même de lever l'exception. Les tests fonctionnels qui vérifient un refus d'accès attendent donc `assertResponseRedirects('/desk')`, pas un statut 403 (exception : `ContactControllerTest`, dont le 403 est renvoyé directement par le contrôleur, pas via le security voter).
 
 ## Upload / fichiers
 
-- Paramètres définis dans `config/services.yaml` : `documents_directory` (`public/uploads/documents`, gestionnaire de fichiers `/desk/files/*`), `pictures_directory` (`public/uploads/pictures`, photos de profil), `event_posters` (`public/uploads/events`, affiches de planning). Voir [[Developpeurs/Formulaires]].
-- Types MIME restreints par espace (`Folder::ALLOWED_MIME_TYPES`), anti path-traversal (nom de fichier physique toujours slug + `uniqid()`, jamais le chemin fourni par l'utilisateur), exécution PHP bloquée dans `public/uploads` (`.htaccess`), vérifiée le 2026-08-13. Côté prod, penser aussi à `client_max_body_size` dans le vhost Nginx (voir [[Developpeurs/Deploiement]]) : la limite Nginx s'applique **avant** PHP-FPM, un upload volumineux échoue en 413 même avec `upload_max_filesize` correctement réglé côté PHP si le vhost n'est pas aligné.
+- Paramètres définis dans `config/services.yaml` : `documents_directory` (`public/uploads/documents`, gestionnaire de fichiers `/desk/files/*`), `pictures_directory` (`public/uploads/pictures`, photos de profil), `event_posters` (`public/uploads/events`, affiches de planning). Voir [[Formulaires]].
+- Types MIME restreints par espace (`Folder::ALLOWED_MIME_TYPES`), anti path-traversal (nom de fichier physique toujours slug + `uniqid()`, jamais le chemin fourni par l'utilisateur), exécution PHP bloquée dans `public/uploads` (`.htaccess`), vérifiée le 2026-08-13. Côté prod, penser aussi à `client_max_body_size` dans le vhost Nginx (voir [[Deploiement]]) : la limite Nginx s'applique **avant** PHP-FPM, un upload volumineux échoue en 413 même avec `upload_max_filesize` correctement réglé côté PHP si le vhost n'est pas aligné.
 
 ## Gotcha
 

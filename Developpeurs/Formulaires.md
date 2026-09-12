@@ -1,8 +1,8 @@
 # Formulaires (`src/Form/`)
 
-> Section [[Developpeurs/Structure-du-projet|Développeurs]].
+> Section [[Développeurs|Structure-du-projet]].
 
-Tous héritent de `ApplicationType`, qui fournit `getConfiguration($label, $placeholder, $options = [])` (label + placeholder traduits, mergeable avec d'autres options de champ, voir [[Developpeurs/I18n]]) et `trans($key)` pour les cas qui ne passent pas par `getConfiguration()` (labels de `FileType`, messages de contrainte).
+Tous héritent de `ApplicationType`, qui fournit `getConfiguration($label, $placeholder, $options = [])` (label + placeholder traduits, mergeable avec d'autres options de champ, voir [[I18n]]) et `trans($key)` pour les cas qui ne passent pas par `getConfiguration()` (labels de `FileType`, messages de contrainte).
 
 Mise à jour 2026-09-12 : cette page décrivait encore `TrackType`/`VoiceType` (retirés le 2026-08-13, upload mp3 remplacé par le dépôt générique du gestionnaire de fichiers, `DocumentController::upload()`, qui ne passe pas par un `FormType`) et `RegistrationType` avec un champ `wish` (retiré le 2026-08-12). Réécrite contre l'état réel de `src/Form/`.
 
@@ -12,7 +12,7 @@ Mise à jour 2026-09-12 : cette page décrivait encore `TrackType`/`VoiceType` (
 | `AccountType` | `User` | `LoginController::profile` (`/desk/profile`) | `nickname`/`email` + identité complète, tous facultatifs sauf les deux premiers : `firstName`, `lastName`, `gender`, `birth`, `instrument` (EntityType) + `otherInstrumentDetail`, `city`, `country`, `picture` (jpeg, non mappé) |
 | `EditUserType` | `User` | `AdminController::showUser` (`/admin/user/{slug}`) | Mêmes champs qu'`AccountType` **sauf** `nickname`/`email` (identifiants de connexion, affichés en lecture seule côté template plutôt qu'éditables par un admin) : dupliqué plutôt que factorisé, cf. "À savoir" ci-dessous |
 | `PasswordUpdateType` | `PasswordUpdate` (DTO) | `LoginController::updatePassword` | `oldPassword`, `newPassword`, `confirmPassword` |
-| `ValidRoleType` | `User` | `AdminController::validUser` | **Vide** (`buildForm` ne fait rien) : un seul bouton "Valider" dans le template passe `validation` à `true`, plus aucun rôle à choisir ici (cf. [[Developpeurs/Roles]]) |
+| `ValidRoleType` | `User` | `AdminController::validUser` | **Vide** (`buildForm` ne fait rien) : un seul bouton "Valider" dans le template passe `validation` à `true`, plus aucun rôle à choisir ici (cf. [[Roles-Techniques]]) |
 | `EventType` | `Event` | `EventController::new`/`edit` | `title`, `location`, `type` (ChoiceType : rehearsal/concert/other), `date`/`endDate` (DateTimeType, `endDate` facultative), `description`, `poster` (jpeg/png, 5 Mo max, non mappé) |
 | `NoteType` | `Note` | `NoteController::new`/`edit` | `title`, `content` (textarea transformée en éditeur Markdown EasyMDE par `assets/desk/note-admin.js`), `shared` (checkbox) |
 | `StorySectionType` | `StorySection` | `StorySectionController::new`/`edit` | `title`, `content` (idem `NoteType`, éditeur Markdown via `assets/desk/story-admin.js`, cible l'id auto-généré `story_section_content`) |

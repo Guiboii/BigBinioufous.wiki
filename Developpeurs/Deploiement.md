@@ -1,8 +1,8 @@
 # Déploiement VPS
 
-> Section [[Developpeurs/Structure-du-projet|Développeurs]]. Détail complet et à jour dans `doc/deploiement-vps.md` à la racine du dépôt principal ; cette page en reprend l'essentiel.
+> Section [[Développeurs|Structure-du-projet]]. Détail complet et à jour dans `doc/deploiement-vps.md` à la racine du dépôt principal ; cette page en reprend l'essentiel.
 
-Guide pour paramétrer le VPS à la main (setup one-shot), avant que le pipeline CI (`.github/workflows/pipeline.yml`, job `deploy`) puisse déployer automatiquement à chaque push sur `master`. Voir aussi [[Developpeurs/Roadmap]] (Phase 3) et [[Developpeurs/Notes-Techniques]].
+Guide pour paramétrer le VPS à la main (setup one-shot), avant que le pipeline CI (`.github/workflows/pipeline.yml`, job `deploy`) puisse déployer automatiquement à chaque push sur `master`. Voir aussi [[Roadmap]] (Phase 3) et [[Notes-Techniques]].
 
 ## Choisir le VPS
 

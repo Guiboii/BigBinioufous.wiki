@@ -1,18 +1,18 @@
 # Fonctionnalités
 
-> Section [[Utilisateurs/Roles|Utilisateur·rice·s]]. Tour complet des pages et fonctionnalités du site, du premier arrivage sur `/` jusqu'aux actions d'administration. Voir des captures d'écran de chaque page dans [[Utilisateurs/Captures-Ecran]], et le détail des rôles dans [[Utilisateurs/Roles]].
+> Section [[Utilisateur·rice·s|Roles]]. Tour complet des pages et fonctionnalités du site, du premier arrivage sur `/` jusqu'aux actions d'administration. Voir des captures d'écran de chaque page dans [[Captures-Ecran]], et le détail des rôles dans [[Roles]].
 
-Le site des Binioufous a deux grandes parties : des **pages vitrines** visibles par tout le monde, et un **espace membre** réservé aux personnes connectées, avec des sections en plus selon le rôle (cf. [[Utilisateurs/Roles]]).
+Le site des Binioufous a deux grandes parties : des **pages vitrines** visibles par tout le monde, et un **espace membre** réservé aux personnes connectées, avec des sections en plus selon le rôle (cf. [[Roles]]).
 
 ## Pages publiques (accessibles sans compte)
 
 ### Accueil (`/`)
 Page d'entrée du site, avec la mascotte 3D des Binioufous.
 
-![Accueil](../images/home-desktop.png)
+![Accueil](images/home-desktop.png)
 
 ### Histoire (`/story`)
-Présente l'association : qui sont les Binioufous, ce qu'iels font, pourquoi, et comment les contacter. Sur ordinateur, cette page se présente comme un petit écran d'ordinateur rétro (thème "terminal") posé dans une scène 3D. Sur mobile, redirection automatique vers une version simplifiée en plein écran, sans le décor 3D (voir [[Utilisateurs/Mobile-vs-Ordinateur]]).
+Présente l'association : qui sont les Binioufous, ce qu'iels font, pourquoi, et comment les contacter. Sur ordinateur, cette page se présente comme un petit écran d'ordinateur rétro (thème "terminal") posé dans une scène 3D. Sur mobile, redirection automatique vers une version simplifiée en plein écran, sans le décor 3D (voir [[Mobile-vs-Ordinateur]]).
 
 ### Planning (`/schedule`)
 Calendrier mois par mois des répétitions et concerts. Sans connexion, **seuls les concerts** sont visibles (les répétitions restent réservées aux membres connecté·es, avec une note "connecte-toi pour voir plus"). Pour chaque date, un bouton "Ajouter à mon agenda" génère un lien direct vers Google Agenda, Outlook, ou un fichier `.ics` compatible avec la plupart des autres agendas. L'adresse du lieu est cliquable et ouvre Google Maps.
@@ -24,7 +24,7 @@ Setlist du groupe : titre, artiste, éventuellement un lien YouTube. L'écoute a
 Formulaire de contact, plus les widgets d'adhésion/don HelloAsso.
 
 ### Rejoindre (`/join`)
-Page pour se connecter à un compte existant, ou créer un nouveau compte (inscription). Voir [[Utilisateurs/Roles]] pour le détail du parcours d'inscription et de validation.
+Page pour se connecter à un compte existant, ou créer un nouveau compte (inscription). Voir [[Roles]] pour le détail du parcours d'inscription et de validation.
 
 ## Devenir membre
 
@@ -42,7 +42,7 @@ Formulaire volontairement minimal : pseudo, email, mot de passe. Rien d'autre n'
 Tout est facultatif à ce stade : prénom, nom, genre, date de naissance, ville, pays, instrument (avec un champ libre si "Autre"), photo de profil. C'est aussi ici que se change le mot de passe, et pour les comptes admin, que se configure la 2FA.
 
 ### Validation et rôles
-Voir le détail complet dans [[Utilisateurs/Roles]] : la validation par un·e admin et l'attribution d'un rôle sont deux étapes séparées.
+Voir le détail complet dans [[Roles]] : la validation par un·e admin et l'attribution d'un rôle sont deux étapes séparées.
 
 ## Le tableau de bord (`/desk`)
 
@@ -105,7 +105,7 @@ Tout sous `/admin/*` :
 
 ## Récapitulatif : qui peut faire quoi
 
-Voir le tableau complet dans [[Utilisateurs/Roles]]. En résumé, du plus large au plus restreint :
+Voir le tableau complet dans [[Roles]]. En résumé, du plus large au plus restreint :
 
 1. **Personne (pages publiques)** : accueil, Histoire, concerts du planning, setlist musique (sans écoute), contact.
 2. **Compte simple (connecté, sans rôle)** : tout `/desk` sauf les espaces réservés, covoiturage.

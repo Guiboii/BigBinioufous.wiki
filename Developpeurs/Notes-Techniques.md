@@ -1,6 +1,6 @@
 # Notes techniques transverses
 
-> Section [[Developpeurs/Stack-et-Installation|Développeurs]]. Gotchas qui ne rentrent dans aucune page dédiée, à connaître avant de toucher au frontend ou à la CI.
+> Section [[Développeurs|Stack-et-Installation]]. Gotchas qui ne rentrent dans aucune page dédiée, à connaître avant de toucher au frontend ou à la CI.
 
 ## AssetMapper
 
@@ -14,7 +14,7 @@
 
 Un document HTML n'accepte qu'un seul `<script type="importmap">` valide, un 2e/3e sur la même page peut être ignoré ou rendre incomplet celui réellement utilisé. Bug trouvé le 2026-08-10 sur `/join` : `join/login.html.twig`/`join/launch.html.twig` étendaient `popup.html.twig` (document complet avec son propre `importmap()`) tout en étant `{{ include() }}`-ées **inline** dans une page qui appelait déjà `importmap()` via `base.html.twig` : CSS de la page cassée de façon intermittente, difficile à reproduire (`ctrl+F5` la révélait, un rechargement normal avec cache navigateur pouvait la masquer).
 
-**Règle** : un template destiné à être inclus dans une page qui étend déjà `base.html.twig` ne doit jamais lui-même `extends` un document Twig complet (`base.html.twig`/`popup.html.twig`), seulement des fragments. Voir [[Developpeurs/Composants]] pour le composant `form-dialog` qui a remplacé ce pattern cassé.
+**Règle** : un template destiné à être inclus dans une page qui étend déjà `base.html.twig` ne doit jamais lui-même `extends` un document Twig complet (`base.html.twig`/`popup.html.twig`), seulement des fragments. Voir [[Composants]] pour le composant `form-dialog` qui a remplacé ce pattern cassé.
 
 ## Cadrage d'un overlay 2D sur une scène 3D (story/schedule/music)
 
@@ -48,4 +48,4 @@ Sur `/schedule`, toujours pas revérifié à ce jour : probablement le prochain 
 
 ## Accessibilité : méthode de vérification
 
-Objectif du projet : accessibilité **maximale**, pas juste le minimum légal (détail des règles dans [[Developpeurs/Style-UI]]). Vérification des couleurs par simulation de daltonisme (protanopie/deutéranopie/tritanopie/achromatopsie) : filtre SVG `feColorMatrix` appliqué en `filter: url(#id)` sur `<html>` + screenshot Playwright pour comparer. Exemple visuel : [[Utilisateurs/Captures-Ecran]].
+Objectif du projet : accessibilité **maximale**, pas juste le minimum légal (détail des règles dans [[Style-UI]]). Vérification des couleurs par simulation de daltonisme (protanopie/deutéranopie/tritanopie/achromatopsie) : filtre SVG `feColorMatrix` appliqué en `filter: url(#id)` sur `<html>` + screenshot Playwright pour comparer. Exemple visuel : [[Captures-Ecran]].

@@ -1,6 +1,6 @@
 # Rôles utilisateurs (référence technique)
 
-> Section [[Developpeurs/Structure-du-projet|Développeurs]]. Voir aussi [[Developpeurs/Securite]] pour le détail technique de `access_control`, et [[Utilisateurs/Roles]] pour la version côté utilisateur·rice.
+> Section [[Développeurs|Structure-du-projet]]. Voir aussi [[Securite]] pour le détail technique de `access_control`, et [[Roles]] pour la version côté utilisateur·rice.
 
 Référence à jour au 2026-09-12. **Changement important depuis la version précédente de cette page (2026-08-11)** : `ROLE_MEMBER` et `ROLE_SIMPLE` ont été retirés, `ROLE_USER` n'existe plus (ni en base, ni injecté en dur) et l'inscription ne demande plus de "souhait" de rôle (`wish`, champ supprimé). Voir l'historique ci-dessous.
 
@@ -26,7 +26,7 @@ Trois autres "rôles" existaient avant, tous retirés le même jour (audit compl
 
 ## Qui a accès à quoi
 
-Basé sur `config/packages/security.yaml` (`access_control`), plus quelques vérifications en dur documentées dans [[Developpeurs/Controleurs]] (`FolderWriteVoter`, `NoteController::denyUnlessAuthor`, `TwoFactorController`, `CarpoolController::delete`) :
+Basé sur `config/packages/security.yaml` (`access_control`), plus quelques vérifications en dur documentées dans [[Controleurs]] (`FolderWriteVoter`, `NoteController::denyUnlessAuthor`, `TwoFactorController`, `CarpoolController::delete`) :
 
 | Zone / route | Accès requis | Notes |
 |---|---|---|
@@ -53,7 +53,7 @@ Deux logiques différentes cohabitent, pas interchangeables :
 ## Comment un rôle est attribué (flux détaillé)
 
 1. **Inscription** (`/register`, `RegistrationType`) : juste pseudo/email/mot de passe. Le compte est créé avec `validation = false` et **aucun rôle**.
-2. **Le compte apparaît en attente** sur `/admin/valid` (`UserRepository::findUnvalids()`), et le membre voit un bandeau "compte en cours de vérification" avec lien vers `/desk/profile` sur son `/desk` tant que `validation` reste `false` (le reste de `/desk` reste accessible : la connexion elle-même n'est jamais bloquée par la validation, cf. [[Developpeurs/Securite]]).
+2. **Le compte apparaît en attente** sur `/admin/valid` (`UserRepository::findUnvalids()`), et le membre voit un bandeau "compte en cours de vérification" avec lien vers `/desk/profile` sur son `/desk` tant que `validation` reste `false` (le reste de `/desk` reste accessible : la connexion elle-même n'est jamais bloquée par la validation, cf. [[Securite]]).
 3. **Un admin ouvre la fiche** (`/admin/{slug}/valid`) et clique **Valider** (`ValidRoleType`, formulaire sans aucun champ) : `AdminController::validUser()` passe uniquement `validation` à `true` et envoie un mail de confirmation. N'attribue plus aucun rôle : ça se décide après coup, indépendamment de cette validation (étape 5).
 4. **Refuser une inscription en attente** : `AdminController::refuseUser()` supprime le compte.
 5. **Toggle Membre/Pas membre** (boutons sur les listes `/desk`, indépendant de la validation) : `AdminController::toggleMembership()` ajoute ou retire `ROLE_BINIOUFOUS`.
@@ -64,5 +64,5 @@ Deux logiques différentes cohabitent, pas interchangeables :
 
 - Le hub `/desk/files` est **atteignable** par tout compte connecté, y compris un compte qui n'a accès à aucun espace : la page s'affiche simplement sans aucune carte plutôt que de renvoyer un 403. Comportement volontaire, pas un bug.
 - L'espace "Autre" (`/desk/files/other`) est le seul où lecture et écriture divergent (`ROLE_BINIOUFOUS`/`ROLE_ADMIN` en lecture, `ROLE_ADMIN` seul en écriture) : à garder en tête si un futur espace suit le même besoin, `FolderWriteVoter` généralise déjà le mécanisme.
-- `access_control` gère l'accès aux **routes**, pas l'affichage : un lien/bouton vers une route réservée peut rester visible dans un template pour quelqu'un qui n'a pas le rôle. **Exemple réel corrigé le 2026-09-12** : `templates/desk/lists/binioufous.html.twig` (inclus à la fois pour les admins et pour un simple binioufous) avait une colonne "Actions" pointant vers des routes `/admin/*` sans être gardée par un `is_granted('ROLE_ADMIN')` dans le template : un binioufous cliquant sur sa propre ligne se prenait un refus d'accès. Depuis le même jour, un compte connecté qui déclenche un refus d'accès est redirigé vers `/desk` avec un message flash plutôt que de voir une page 403 brute (`AppAccessDeniedHandler`, cf. [[Developpeurs/Securite]]).
+- `access_control` gère l'accès aux **routes**, pas l'affichage : un lien/bouton vers une route réservée peut rester visible dans un template pour quelqu'un qui n'a pas le rôle. **Exemple réel corrigé le 2026-09-12** : `templates/desk/lists/binioufous.html.twig` (inclus à la fois pour les admins et pour un simple binioufous) avait une colonne "Actions" pointant vers des routes `/admin/*` sans être gardée par un `is_granted('ROLE_ADMIN')` dans le template : un binioufous cliquant sur sa propre ligne se prenait un refus d'accès. Depuis le même jour, un compte connecté qui déclenche un refus d'accès est redirigé vers `/desk` avec un message flash plutôt que de voir une page 403 brute (`AppAccessDeniedHandler`, cf. [[Securite]]).
 - L'ancien bug "`/music/{id}` affiche des liens d'action à tout le monde" ne s'applique plus : `/music` n'a plus de route d'écriture depuis la fusion du gestionnaire de fichiers (2026-08-13), la gestion de la setlist passe par `/desk/files/music/setlist`, déjà protégé par la règle `ROLE_BINIOUFOUS`/`ROLE_ADMIN`.

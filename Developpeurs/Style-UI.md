@@ -1,6 +1,6 @@
 # Frontend / style / UX-UI : pour s'y retrouver vite
 
-> Section [[Developpeurs/Structure-du-projet|Développeurs]]. Cette page couvre à la fois les conventions de code frontend et les choix UX/UI (icônes, couleurs, accessibilité). Voir aussi [[Developpeurs/Notes-Techniques]] pour le cadrage des overlays 2D sur les scènes 3D.
+> Section [[Développeurs|Structure-du-projet]]. Cette page couvre à la fois les conventions de code frontend et les choix UX/UI (icônes, couleurs, accessibilité). Voir aussi [[Notes-Techniques]] pour le cadrage des overlays 2D sur les scènes 3D.
 
 Pas de design system formalisé au sens strict, mais `assets/main/app.css` a un vrai jeu de variables de couleurs (`:root { --bb-* }`) à réutiliser. Reste un mélange **Bootstrap 4 + classes maison**, avec deux systèmes d'icônes différents.
 
@@ -61,11 +61,11 @@ Structure en "bureau + fenêtre" (rôle 1) plutôt qu'en plein écran : `.deskto
 
 **Détection rôle 1 vs rôle 2** : un `<script>` synchrone en tête de `<head>` pose `window.self !== window.top ? 'is-embedded' : 'is-standalone'` comme classe sur `<html>`. `.site-nav` (petite navbar : "vue simplifiée" + liens Accueil/Musique/Planning/Rejoindre) n'est visible qu'en `.is-standalone`, jamais en `.is-embedded` (sinon retour au bug "page dans la page" déjà corrigé une fois).
 
-Voir [[Utilisateurs/Mobile-vs-Ordinateur]] pour le point de vue utilisateur·rice de cette adaptation.
+Voir [[Mobile-vs-Ordinateur]] pour le point de vue utilisateur·rice de cette adaptation.
 
 ## JS/CSS : AssetMapper, un entry point par section
 
-Pas de Webpack : `symfony/asset-mapper` (natif Symfony, zéro build Node en prod, cf. [[Developpeurs/Stack-et-Installation]]). Les entries sont déclarées dans `importmap.php` (racine) et appelées par chaque template via `{{ importmap([...]) }}` :
+Pas de Webpack : `symfony/asset-mapper` (natif Symfony, zéro build Node en prod, cf. [[Stack-et-Installation]]). Les entries sont déclarées dans `importmap.php` (racine) et appelées par chaque template via `{{ importmap([...]) }}` :
 
 | Entry | Fichier source | Contenu |
 |---|---|---|
@@ -82,7 +82,7 @@ Three.js et ses modules (`GLTFLoader`, `OrbitControls`) viennent du package npm 
 
 Objectif du projet : accessibilité **maximale**, pas juste le minimum légal. Sur toute nouvelle UI/couleur :
 - Contraste texte : viser AAA (7:1) quand c'est atteignable sans dénaturer une couleur de marque, AA (4.5:1) en minimum absolu pour du texte normal, 3:1 pour du texte large (≥18.66px gras ou ≥24px normal). Calculer la luminance relative (formule WCAG), pas à l'œil.
-- Ne jamais faire reposer la lisibilité sur la seule teinte : vérifié en simulant protanopie/deutéranopie/tritanopie/achromatopsie (filtre SVG `feColorMatrix` + screenshot Playwright). Voir un exemple de simulation dans [[Utilisateurs/Captures-Ecran]].
+- Ne jamais faire reposer la lisibilité sur la seule teinte : vérifié en simulant protanopie/deutéranopie/tritanopie/achromatopsie (filtre SVG `feColorMatrix` + screenshot Playwright). Voir un exemple de simulation dans [[Captures-Ecran]].
 - Indicateur de focus clavier (`:focus-visible`) visible sur tout élément interactif, dans une couleur dédiée indépendante du reste de la palette.
 - `assets/story/minisite.css` documente un exemple de palette pensée pour ça dès le départ (variables commentées avec leurs ratios de contraste) : référence pour les prochaines pages.
 
@@ -91,4 +91,4 @@ Objectif du projet : accessibilité **maximale**, pas juste le minimum légal. S
 - **Trois systèmes d'icônes ont cohabité** (voir plus haut, plus que deux depuis le retrait de Font Awesome) : ne pas mélanger les syntaxes, vérifier que la classe existe bien avant de l'utiliser.
 - **Ne jamais superposer rouge et vert pour du texte sur un fond** (ou l'inverse) : plusieurs bugs de contraste corrigés le 2026-08-10, un cas allant jusqu'au texte totalement invisible (vert sur vert). Si tu ajoutes un état hover/actif avec un fond rouge ou vert, mets du texte blanc (`var(--bb-white)`) ou clair.
 - Si tu ajoutes une couleur, réutilise une variable `--bb-*` existante plutôt que d'en inventer une nouvelle.
-- **Toute lib chargée en CDN sans version dans l'URL résout la dernière release**, pas celle avec laquelle le code a été écrit (Bootstrap/Three.js via `importmap:require`, wavesurfer.js en CDN). Toujours épingler une version explicite. Détail dans [[Developpeurs/Notes-Techniques]].
+- **Toute lib chargée en CDN sans version dans l'URL résout la dernière release**, pas celle avec laquelle le code a été écrit (Bootstrap/Three.js via `importmap:require`, wavesurfer.js en CDN). Toujours épingler une version explicite. Détail dans [[Notes-Techniques]].

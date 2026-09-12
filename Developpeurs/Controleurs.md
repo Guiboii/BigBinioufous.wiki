@@ -1,6 +1,6 @@
 # Contrôleurs & routes
 
-> Section [[Developpeurs/Structure-du-projet|Développeurs]]. Voir aussi [[Developpeurs/Securite]] et [[Developpeurs/Roles]] pour la vue d'ensemble par rôle plutôt que par contrôleur.
+> Section [[Développeurs|Structure-du-projet]]. Voir aussi [[Securite]] et [[Roles-Techniques]] pour la vue d'ensemble par rôle plutôt que par contrôleur.
 
 Toutes les routes sont déclarées en attributs PHP natifs `#[Route]` directement sur les méthodes (pas de fichier `routes.yaml` central). Sauf mention contraire ("écriture vérifiée en dur"), aucun contrôleur ne vérifie de rôle en dur : le contrôle d'accès passe par `access_control` dans `config/packages/security.yaml`.
 
@@ -27,7 +27,7 @@ Mise à jour 2026-09-12 : cette page décrivait encore `TrackController`/`VoiceC
 Routes du bundle scheb/2fa (pas dans ce contrôleur) : `ANY /2fa` (`2fa_login`), `ANY /2fa_check` (`2fa_login_check`), déclenchées automatiquement par le firewall pour tout compte `ROLE_ADMIN` ayant une 2FA active, désactivées en environnement `dev`.
 
 ## `DeskController`
-- `GET /desk` (`desk`) : tableau de bord, contenu différent selon le rôle le plus "haut" du compte (cf. [[Developpeurs/Roles]]). `IS_AUTHENTICATED_FULLY`.
+- `GET /desk` (`desk`) : tableau de bord, contenu différent selon le rôle le plus "haut" du compte (cf. [[Roles-Techniques]]). `IS_AUTHENTICATED_FULLY`.
 - `GET /desk/files` (`desk_files_hub`) : hub vers les espaces de fichiers accessibles (cartes affichées/masquées en Twig via `is_granted`, l'accès réel reste vérifié par `access_control` sur chaque espace).
 - `GET /desk/files/{space}` (`desk_files`, `space` = `music|admin|accounting|other`) : navigateur de fichiers façon Drive (dossiers + documents), avec recherche récursive (`?q=`), tri (`?sort=`/`?dir=`), déplacement "clic à clic" (`?move_document=`/`?move_folder=`) et déplacement groupé (`?bulk_move=1`).
 - `GET /desk/files/{space}/trash` (`desk_files_trash`) : corbeille de l'espace, liste à plat.
@@ -35,7 +35,7 @@ Routes du bundle scheb/2fa (pas dans ce contrôleur) : `ANY /2fa` (`2fa_login`),
 
 ## `FolderController` (préfixe `/desk/files/{space}/folders`, écriture vérifiée en dur : `denyAccessUnlessGranted(FolderWriteVoter::WRITE, $space)` sur chaque action)
 - `POST ''` (`folder_create`) : crée un sous-dossier vide, refuse un doublon de nom dans le même parent.
-- `DELETE /{id}` (`folder_delete`) : corbeille, **non récursive** (cf. `Folder::$deletedAt`, [[Developpeurs/Entites]]).
+- `DELETE /{id}` (`folder_delete`) : corbeille, **non récursive** (cf. `Folder::$deletedAt`, [[Entites]]).
 - `POST /{id}/restore` (`folder_restore`) : sort de la corbeille ; si un ancêtre est toujours supprimé, repart à la racine de l'espace.
 - `DELETE /{id}/purge` (`folder_purge`) : suppression définitive, récursive, seul endroit (avec `document_purge`) qui `unlink()` un fichier physique.
 - `POST /{id}/move` (`folder_move`) : refuse un déplacement dans lui-même ou un de ses descendants (`FolderRepository::isSelfOrDescendantOf`).

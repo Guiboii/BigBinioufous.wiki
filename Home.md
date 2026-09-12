@@ -8,22 +8,22 @@ Le wiki est organisé en deux parties, selon ce que tu cherches.
 
 Tu utilises le site (membre, administrateur·rice, comptable...) et tu veux savoir comment il fonctionne.
 
-- [[Utilisateurs/Fonctionnalites]] : tour des pages et fonctionnalités
-- [[Utilisateurs/Roles]] : qui peut faire quoi, comment obtenir un rôle
-- [[Utilisateurs/Captures-Ecran]] : aperçu visuel des pages
-- [[Utilisateurs/Mobile-vs-Ordinateur]] : ce qui change entre mobile et ordinateur
+- [[Fonctionnalités|Fonctionnalites]] : tour des pages et fonctionnalités
+- [[Rôles|Roles]] : qui peut faire quoi, comment obtenir un rôle
+- [[Captures d'écran|Captures-Ecran]] : aperçu visuel des pages
+- [[Mobile vs ordinateur|Mobile-vs-Ordinateur]] : ce qui change entre mobile et ordinateur
 
 ## 💻 Développeur·se·s
 
 Tu contribues au code du projet.
 
-- [[Developpeurs/Stack-et-Installation]] : stack technique, installation, lancer en local
-- [[Developpeurs/Structure-du-projet]] : architecture générale
-- [[Developpeurs/Roles]] · [[Developpeurs/Entites]] · [[Developpeurs/Controleurs]] · [[Developpeurs/Formulaires]] · [[Developpeurs/Securite]] · [[Developpeurs/Composants]] · [[Developpeurs/Style-UI]] · [[Developpeurs/I18n]] : documentation par domaine
-- [[Developpeurs/Notes-Techniques]] : gotchas transverses (AssetMapper, cadrage 3D, CI)
-- [[Developpeurs/Deploiement]] : mettre en place et déployer sur un VPS
-- [[Developpeurs/Contribuer]] : conventions de contribution
-- [[Developpeurs/Roadmap]] : où en est le projet
+- [[Stack & installation|Stack-et-Installation]] : stack technique, installation, lancer en local
+- [[Structure & architecture|Structure-du-projet]] : architecture générale
+- [[Rôles (technique)|Roles-Techniques]] · [[Entités|Entites]] · [[Contrôleurs|Controleurs]] · [[Formulaires]] · [[Sécurité|Securite]] · [[Composants]] · [[Style & UI|Style-UI]] · [[Traduction (i18n)|I18n]] : documentation par domaine
+- [[Notes techniques|Notes-Techniques]] : gotchas transverses (AssetMapper, cadrage 3D, CI)
+- [[Déploiement VPS|Deploiement]] : mettre en place et déployer sur un VPS
+- [[Contribuer]] : conventions de contribution
+- [[Roadmap]] : où en est le projet
 
 ---
 

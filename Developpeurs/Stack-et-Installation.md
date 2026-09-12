@@ -1,6 +1,6 @@
 # Stack technique & installation
 
-> Section [[Developpeurs/Structure-du-projet|Développeurs]]. Voir aussi [[Developpeurs/Contribuer]] pour les conventions de contribution.
+> Section [[Développeurs|Structure-du-projet]]. Voir aussi [[Contribuer]] pour les conventions de contribution.
 
 Application web Symfony pour la gestion d'un orchestre/fanfare (les "Binioufous") : inscription et validation des adhésions, gestion des rôles, gestion des instruments, bibliothèque musicale (setlist publique + partitions/voix), gestionnaire de fichiers façon Drive (musique, administratif, comptabilité, autre), comptabilité (devis/factures/clients/trésorerie), notes de bureau, planning, covoiturage et pages vitrines (accueil, histoire, planning). Authentification 2FA (TOTP) pour les comptes admin. Interface en français/anglais/breton.
 
@@ -9,7 +9,7 @@ Application web Symfony pour la gestion d'un orchestre/fanfare (les "Binioufous"
 - **PHP** `^8.1`
 - **Symfony** `7.4.*` LTS (framework-bundle, security-bundle, form, validator, twig, orm-pack, serializer-pack, mailer...) : routes/entités en attributs PHP natifs
 - **Doctrine ORM/DBAL** + **Doctrine Migrations** : persistance des données (migrations dans `src/Migrations/`)
-- **MySQL** `5.7` en dev (voir `DATABASE_URL` dans `.env`) ; en prod, une version MySQL plus récente convient (voir [[Developpeurs/Deploiement]])
+- **MySQL** `5.7` en dev (voir `DATABASE_URL` dans `.env`) ; en prod, une version MySQL plus récente convient (voir [[Deploiement]])
 - **scheb/2fa-bundle** + **scheb/2fa-totp** : 2FA par application d'authentification (TOTP), optionnel, réservé aux comptes `ROLE_ADMIN`
 - **Symfony Flex** : gestion des recettes de bundles
 - Bibliothèques notables : `cocur/slugify` (slugs), `fakerphp/faker` (fixtures)
@@ -21,7 +21,7 @@ Application web Symfony pour la gestion d'un orchestre/fanfare (les "Binioufous"
 - **Three.js** `0.128.0`, épinglé aussi : le code utilise des API anciennes (`PlaneBufferGeometry`, `sRGBEncoding`...) supprimées dans les versions récentes. Rendu 3D pour la mascotte et les pages story/schedule/music (modèles `.gltf`)
 - **wavesurfer.js** `6.6.4` (épinglé, chargé en CDN), pas géré par AssetMapper. Même piège que Bootstrap/Three.js : sans version, unpkg résout la dernière release (7.x, réécriture complète en modules ES)
 - **EasyMDE** + **CodeMirror** (+ `codemirror-spell-checker`, `marked`, `typo-js`) : éditeur markdown avec correction orthographique pour les notes de bureau et le contenu de la page Histoire
-- **Remixicon** (icônes navbar + desk/admin). Voir [[Developpeurs/Style-UI]]
+- **Remixicon** (icônes navbar + desk/admin). Voir [[Style-UI]]
 - **Google Fonts** : `Bungee` pour la navbar principale ; `VT323` + `IBM Plex Mono` pour le thème terminal rétro de la minisite Histoire, propre à cette page
 - Fichiers binaires (`.gltf`, `.mp4`, `.png`) référencés depuis du JS vanilla via `window.BB_ASSETS` (objet injecté dans `base.html.twig`) : AssetMapper ne sert que les URLs hashées exactes, pas les chemins logiques bruts
 
@@ -30,7 +30,7 @@ Application web Symfony pour la gestion d'un orchestre/fanfare (les "Binioufous"
 - **Node.js** `24` (version pinnée dans `.nvmrc`) : utilisé uniquement pour l'outillage de lint (ESLint/Prettier), aucun build JS en prod
 - **PHP** CLI système compatible `^8.1` (testé en `8.4`)
 - Gestion de version des deps : `composer.lock`, `package-lock.json` (devDependencies de lint uniquement), `symfony.lock`
-- **CI** : GitHub Actions (`.github/workflows/pipeline.yml`), un seul fichier, jobs enchaînés via `needs:` : lint PHP/Twig + i18n et lint JS en parallèle, puis audit des dépendances (`composer audit`, `npm audit`/`dependency-review-action`), puis déploiement SSH sur le VPS (push sur `master` uniquement, voir [[Developpeurs/Deploiement]])
+- **CI** : GitHub Actions (`.github/workflows/pipeline.yml`), un seul fichier, jobs enchaînés via `needs:` : lint PHP/Twig + i18n et lint JS en parallèle, puis audit des dépendances (`composer audit`, `npm audit`/`dependency-review-action`), puis déploiement SSH sur le VPS (push sur `master` uniquement, voir [[Deploiement]])
 
 ## Structure du projet
 
@@ -83,7 +83,7 @@ Application web Symfony pour la gestion d'un orchestre/fanfare (les "Binioufous"
 └── symfony.lock                      # Recettes Flex installées
 ```
 
-Voir aussi [[Developpeurs/Structure-du-projet]] pour l'architecture (modèle de données, sécurité, vue par route).
+Voir aussi [[Structure-du-projet]] pour l'architecture (modèle de données, sécurité, vue par route).
 
 ## Installation
 
@@ -101,7 +101,7 @@ php bin/console doctrine:migrations:migrate
 php bin/console doctrine:fixtures:load   # jeu de données de démo (Faker)
 ```
 
-Sur une base locale déjà existante mais dont le schéma a dérivé après un `git pull` (colonne manquante, erreur type `could not find driver`/`column not found`), préférer `php bin/console doctrine:schema:update --dump-sql` puis `--force --complete` : l'outillage `doctrine:migrations` est fragile sur ce projet (voir [[Developpeurs/Roadmap]], dette technique).
+Sur une base locale déjà existante mais dont le schéma a dérivé après un `git pull` (colonne manquante, erreur type `could not find driver`/`column not found`), préférer `php bin/console doctrine:schema:update --dump-sql` puis `--force --complete` : l'outillage `doctrine:migrations` est fragile sur ce projet (voir [[Roadmap]], dette technique).
 
 ## Lancer le projet en local
 
@@ -111,7 +111,7 @@ php -d upload_max_filesize=200M -d post_max_size=210M -S localhost:8000 -t publi
 
 Les options `-d` sont nécessaires : le `php.ini` CLI système par défaut limite `upload_max_filesize` à `2M`/`post_max_size` à `8M`, insuffisant pour les fichiers audio/vidéo de l'espace musique (sinon échec silencieux de l'upload, sans page d'erreur claire).
 
-Aucune étape de build front nécessaire : AssetMapper sert les assets directement depuis `assets/` en dev. En prod, `php bin/console asset-map:compile` (voir [[Developpeurs/Deploiement]]).
+Aucune étape de build front nécessaire : AssetMapper sert les assets directement depuis `assets/` en dev. En prod, `php bin/console asset-map:compile` (voir [[Deploiement]]).
 
 ## Configuration (`.env`)
 
