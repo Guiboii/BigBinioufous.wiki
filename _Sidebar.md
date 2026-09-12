@@ -18,5 +18,6 @@
 - [[Developpeurs/Style-UI|Style & UI]]
 - [[Developpeurs/I18n|Traduction (i18n)]]
 - [[Developpeurs/Notes-Techniques|Notes techniques]]
+- [[Developpeurs/Deploiement|Déploiement VPS]]
 - [[Developpeurs/Contribuer|Contribuer]]
 - [[Developpeurs/Roadmap|Roadmap]]

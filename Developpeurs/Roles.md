@@ -2,60 +2,67 @@
 
 > Section [[Developpeurs/Structure-du-projet|Développeurs]]. Voir aussi [[Developpeurs/Securite]] pour le détail technique de `access_control`, et [[Utilisateurs/Roles]] pour la version côté utilisateur·rice.
 
-Référence à jour (2026-08-11) de tous les rôles, de ce que chacun donne accès à faire, et de comment un compte peut cumuler plusieurs rôles.
+Référence à jour au 2026-09-12. **Changement important depuis la version précédente de cette page (2026-08-11)** : `ROLE_MEMBER` et `ROLE_SIMPLE` ont été retirés, `ROLE_USER` n'existe plus (ni en base, ni injecté en dur) et l'inscription ne demande plus de "souhait" de rôle (`wish`, champ supprimé). Voir l'historique ci-dessous.
 
-## Les 6 rôles
+## Les 3 rôles
 
 | Rôle | Description (`Role::$description` en base) | Comment on l'obtient |
 |---|---|---|
-| `ROLE_ADMIN` | Administrator | Jamais via l'inscription. Accordé manuellement par un admin (`AdminController::addAdminRole`, bouton "Faire administrateur·rice" sur `/admin/user/{slug}`). |
-| `ROLE_COMPTA` | Accountant | Jamais via l'inscription. Accordé manuellement par un admin (`AdminController::addAccountantRole`, bouton "Faire comptable"). |
-| `ROLE_BINIOUFOUS` | Binioufous | Soit choisi comme souhait (`wish`) à l'inscription puis validé par un admin, soit accordé manuellement à tout moment par un admin (bouton "Faire binioufous" sur `/admin/user/{slug}`, indépendamment du souhait d'origine). |
-| `ROLE_MEMBER` | Member | Choisi comme souhait à l'inscription et accordé à la validation par un admin. Peut aussi être accordé manuellement à tout moment. |
-| `ROLE_SIMPLE` | Simple | Choisi comme souhait à l'inscription et accordé à la validation. Peut aussi être accordé manuellement à tout moment. |
-| `ROLE_USER` | User | Implicite : `User::getRoles()` l'ajoute toujours en dur, en plus des rôles réellement stockés en base. Jamais retirable (pas de bouton "poubelle"). |
+| `ROLE_ADMIN` | Administrator | Jamais via l'inscription. Accordé manuellement par un admin (`AdminController::createAdmin`, bouton "Faire administrateur·rice" sur `/admin/user/{slug}`). |
+| `ROLE_COMPTA` | Accountant | Jamais via l'inscription. Accordé manuellement par un admin (`AdminController::createAccountant`, bouton "Faire comptable"). |
+| `ROLE_BINIOUFOUS` | Binioufous | Jamais automatique. Accordé/retiré manuellement par un admin, soit via le bouton "Faire binioufous" sur `/admin/user/{slug}` (`createBinioufous`), soit via le toggle "Passer Membre"/"Retirer Membre" en un clic depuis les listes `/desk` (`AdminController::toggleMembership`). Débloque l'accès à l'espace fichiers Musique (lecture/écriture) et à l'espace "Autre" en lecture. |
 
-**Les rôles sont cumulatifs et indépendants**, pas un statut unique : un compte peut avoir `ROLE_ADMIN` + `ROLE_COMPTA` + `ROLE_BINIOUFOUS` en même temps (cas du compte `admin@admin.com` des fixtures). Il n'existe aucune hiérarchie ni exclusion en base ; la notion de "priorité" n'existe que dans l'affichage de certaines pages (voir plus bas).
+C'est tout : ce sont les **3 seuls** rôles qui existent dans le projet, chacun stocké en base (table `role`, relation `user<->role`) et retirable via la pastille "poubelle" de `/admin/user/{slug}`.
+
+## Historique : les rôles retirés (2026-08-12)
+
+Trois autres "rôles" existaient avant, tous retirés le même jour (audit complet des rôles) :
+
+- **`ROLE_SIMPLE`** marquait "compte validé, sans `ROLE_BINIOUFOUS`" (un état déductible sans rôle dédié). Fusionné avec `ROLE_USER` (migration `Version20260812170000`) : `UserRepository::findSimples()` filtre `validation = true` en excluant `ROLE_BINIOUFOUS` directement, sans jointure sur un rôle explicite.
+- **`ROLE_MEMBER`** (legacy, plus attribuable dans l'UI mais laissé en base "pour ne pas perdre de données") a été supprimé purement et simplement (migration `Version20260812180000`, cascade sur `role_user`) : plus aucun compte ne peut l'avoir.
+- **`ROLE_USER`** était doublement présent : une chaîne ajoutée en dur par `User::getRoles()` à tout compte connecté, et une ligne `Role` fantôme en base jamais assignée. Les deux retirés : `/desk` n'exige plus qu'un rôle particulier mais simplement d'être connecté, via `IS_AUTHENTICATED_FULLY` dans `access_control` (attribut Symfony natif évalué sur le token, pas un rôle).
+
+**Les rôles sont cumulatifs et indépendants**, pas un statut unique : un compte peut avoir `ROLE_ADMIN` + `ROLE_COMPTA` + `ROLE_BINIOUFOUS` en même temps (cas du compte `guibrouille@gmail.com` des fixtures). Il n'existe aucune hiérarchie ni exclusion en base (pas de `role_hierarchy` configuré) ; la notion de "priorité" n'existe que dans l'affichage de certaines pages (voir plus bas).
 
 ## Qui a accès à quoi
 
-Basé sur `config/packages/security.yaml` (`access_control`, seule couche de contrôle d'accès basée sur les rôles) :
+Basé sur `config/packages/security.yaml` (`access_control`), plus quelques vérifications en dur documentées dans [[Developpeurs/Controleurs]] (`FolderWriteVoter`, `NoteController::denyUnlessAuthor`, `TwoFactorController`, `CarpoolController::delete`) :
 
-| Zone / route | Rôle(s) requis | Notes |
+| Zone / route | Accès requis | Notes |
 |---|---|---|
-| `/`, `/story`, `/story/mini`, `/schedule`, `/schedule/event/{id}.ics` | public | Pages vitrines, aucune restriction. |
-| `/music`, `/music/{id}` | public | Catalogue en lecture, y compris pour un visiteur non connecté. |
-| `/music/new`, `/music/{id}/edit`, `/music/{id}` en `DELETE`, `/music/{id}/voice` | `ROLE_ADMIN` | |
-| `/music/quick-upload` | `ROLE_BINIOUFOUS` (ou `ROLE_ADMIN`) | |
+| `/`, `/story`, `/story/mini`, `/schedule`, `/schedule/event/{id}.ics`, `/music` (lecture), `/contact` | public | Pages vitrines + setlist en lecture, aucune restriction. |
 | `/join`, `/login`, `/logout`, `/register`, `/locale/{locale}` | public | Flux pré-connexion. |
-| `/desk`, `/desk/profile`, `/desk/update-password`, `/desk/files` (hub) | `ROLE_USER` | Tout compte connecté, validé ou non. Le hub `/desk/files` est atteignable par n'importe quel `ROLE_USER`, mais n'affiche une carte que pour les espaces auxquels le compte a vraiment accès. |
-| `/desk/files/music/*` | `ROLE_BINIOUFOUS` ou `ROLE_ADMIN` | Lecture et écriture soumises à la même règle. |
-| `/desk/files/admin/*` | `ROLE_ADMIN` | |
-| `/desk/files/accounting/*` | `ROLE_COMPTA` ou `ROLE_ADMIN` | |
-| `/accountant` | `ROLE_COMPTA` | |
-| `/admin/*` | `ROLE_ADMIN` | |
+| `/desk`, `/desk/profile`, `/desk/update-password`, `/desk/files` (hub), `/desk/carpool/*` | `IS_AUTHENTICATED_FULLY` | Tout compte connecté, validé ou non, quel que soit son rôle. Le hub `/desk/files` est atteignable par n'importe quel compte connecté, mais n'affiche une carte que pour les espaces auxquels le compte a vraiment accès. Suppression d'une offre de covoiturage réservée au conducteur·rice ou `ROLE_ADMIN` (vérifié en dur, pas dans `access_control`). |
+| `/desk/files/music/*` (dossiers/documents/setlist) | `ROLE_BINIOUFOUS` ou `ROLE_ADMIN` | Lecture et écriture soumises à la même règle. |
+| `/desk/files/admin/*` | `ROLE_ADMIN` | Lecture et écriture. |
+| `/desk/files/accounting/*` (dossiers/documents + devis/factures/clients/trésorerie, `AccountingController`) | `ROLE_COMPTA` ou `ROLE_ADMIN` | Lecture et écriture. |
+| `/desk/files/other/*` (lecture) | `ROLE_BINIOUFOUS` ou `ROLE_ADMIN` | **Écriture réservée `ROLE_ADMIN` seul** (`FolderWriteVoter`, `Folder::WRITE_ROLES`), 1er espace où lecture et écriture divergent. |
+| `/desk/notes/*` | `ROLE_ADMIN` ou `ROLE_COMPTA` (lecture/liste) | Modifier/supprimer une note réservé à son auteur·ice, même si elle est partagée en lecture (`NoteController::denyUnlessAuthor`, vérifié en dur, pas dans `access_control`). |
+| `/desk/profile/2fa/*` | `ROLE_ADMIN` (vérifié en dur en plus de `^/desk`) | Activation/désactivation de la 2FA TOTP, optionnelle côté compte. |
+| `/admin/*` (validation des inscriptions, promotion/retrait de rôle, fiche utilisateur, planning `/admin/event/*`, contenu Histoire `/admin/story/*`) | `ROLE_ADMIN` | Une seule règle générique `^/admin`, pas de règle dédiée par sous-section. |
+
+Note : `role_hierarchy` n'étant pas configuré, `ROLE_ADMIN` **n'hérite pas** automatiquement des permissions des autres rôles au niveau `access_control` : chaque règle liste explicitement `[ROLE_X, ROLE_ADMIN]` quand un admin doit y avoir accès (c'est le cas pour toutes les règles `/desk/files/*` ci-dessus). À vérifier au cas par cas plutôt que de supposer qu'un admin passe partout.
 
 ## Comportement des comptes multi-rôles
 
-Deux logiques différentes cohabitent dans le projet, pas interchangeables :
+Deux logiques différentes cohabitent, pas interchangeables :
 
 - **Cumul (OR)**, utilisé pour `/desk/files/*` et le hub `/desk/files` : chaque espace/carte a sa propre condition `is_granted('ROLE_X') or is_granted('ROLE_ADMIN')`, évaluée indépendamment. Un compte avec plusieurs rôles voit simplement plusieurs cartes/espaces.
-- **Priorité (une seule branche)**, utilisé sur `/desk` : un seul bloc de contenu s'affiche, celui du rôle le plus "haut" (admin > binioufous > membre > simple). Le bloc admin contient déjà la liste des binioufous, donc un compte admin+binioufous ne voit pas deux fois le contenu binioufous.
-
-  **Bug corrigé le 2026-08-11** : avant, `/desk` bouclait sur `app.user.roles` et évaluait le if/elseif à *chaque* rôle du compte plutôt qu'une seule fois. Résultat : "Les Binioufous" s'affichait deux fois pour un compte admin+binioufous. Remplacé par une évaluation unique.
+- **Priorité (une seule branche)**, utilisé sur `/desk` (`templates/desk/index.html.twig`) : un seul bloc de contenu s'affiche, celui du rôle le plus "haut" (`{% if is_granted('ROLE_ADMIN') %}...{% elseif is_granted('ROLE_BINIOUFOUS') %}...{% else %}...{% endif %}`). Le bloc admin contient déjà la liste des binioufous (entre autres), donc un compte admin+binioufous ne voit pas deux fois le contenu binioufous.
 
 ## Comment un rôle est attribué (flux détaillé)
 
-1. **Inscription** (`/register`) : choix d'un souhait (`User::$wish`), une des 3 valeurs `Binioufous`/`Member`/`Simple`. Compte créé avec `validation = false` et **aucun rôle** (à part `ROLE_USER` implicite).
-2. **Le compte apparaît en attente** sur `/admin/valid` (`UserRepository::findUnvalids()`).
-3. **Un admin valide** (`/admin/{wish}/{slug}/valid`) : `AdminController::validUser()` attribue le rôle correspondant au souhait **et** passe `validation` à `true`, dans la même action.
-
-   **Bug corrigé le 2026-08-11** : avant, une case "Valider l'utilisateur ?" ne contrôlait en réalité que `validation`, jamais l'attribution du rôle (accordée inconditionnellement au submit). Un admin validant sans cocher obtenait un membre avec son rôle actif mais `validation` resté à `false`. Case retirée : un seul bouton "Valider" qui fait les deux choses.
-4. **Refuser une inscription en attente** : `AdminController::refuseUser()` supprime purement et simplement le compte.
-5. **Promotion manuelle** (`/admin/user/{slug}`) : ajoute le rôle directement, sans passer par le souhait d'origine.
-6. **Retirer un rôle** : `AdminController::removeUserRole()` (sauf `ROLE_USER`).
+1. **Inscription** (`/register`, `RegistrationType`) : juste pseudo/email/mot de passe. Le compte est créé avec `validation = false` et **aucun rôle**.
+2. **Le compte apparaît en attente** sur `/admin/valid` (`UserRepository::findUnvalids()`), et le membre voit un bandeau "compte en cours de vérification" avec lien vers `/desk/profile` sur son `/desk` tant que `validation` reste `false` (le reste de `/desk` reste accessible : la connexion elle-même n'est jamais bloquée par la validation, cf. [[Developpeurs/Securite]]).
+3. **Un admin ouvre la fiche** (`/admin/{slug}/valid`) et clique **Valider** (`ValidRoleType`, formulaire sans aucun champ) : `AdminController::validUser()` passe uniquement `validation` à `true` et envoie un mail de confirmation. N'attribue plus aucun rôle : ça se décide après coup, indépendamment de cette validation (étape 5).
+4. **Refuser une inscription en attente** : `AdminController::refuseUser()` supprime le compte.
+5. **Toggle Membre/Pas membre** (boutons sur les listes `/desk`, indépendant de la validation) : `AdminController::toggleMembership()` ajoute ou retire `ROLE_BINIOUFOUS`.
+6. **Promotion manuelle admin/comptable/binioufous** (`/admin/user/{slug}`, boutons visibles seulement pour les rôles que le compte n'a pas déjà) : ajoute le rôle directement, sans passer par la validation.
+7. **Retirer un rôle** (bouton poubelle sur `/admin/user/{slug}`) : `AdminController::removeUserRole()`.
 
 ## Points d'attention
 
-- **`/music/{id}` affiche un lien "modifier" et un formulaire de suppression à tout le monde**, y compris un visiteur anonyme, alors que les routes derrière sont réservées à `ROLE_ADMIN`. Cliquer dessus sans le rôle renvoie un 403, mais rien dans le template ne les masque. Pas corrigé, à garder en tête si une passe UI/UX est faite sur `/music`.
-- Le hub `/desk/files` est atteignable par tout `ROLE_USER`, y compris un compte sans accès à aucun espace : la page s'affiche simplement sans carte plutôt que de renvoyer un 403. Comportement volontaire, pas un bug.
+- Le hub `/desk/files` est **atteignable** par tout compte connecté, y compris un compte qui n'a accès à aucun espace : la page s'affiche simplement sans aucune carte plutôt que de renvoyer un 403. Comportement volontaire, pas un bug.
+- L'espace "Autre" (`/desk/files/other`) est le seul où lecture et écriture divergent (`ROLE_BINIOUFOUS`/`ROLE_ADMIN` en lecture, `ROLE_ADMIN` seul en écriture) : à garder en tête si un futur espace suit le même besoin, `FolderWriteVoter` généralise déjà le mécanisme.
+- `access_control` gère l'accès aux **routes**, pas l'affichage : un lien/bouton vers une route réservée peut rester visible dans un template pour quelqu'un qui n'a pas le rôle. **Exemple réel corrigé le 2026-09-12** : `templates/desk/lists/binioufous.html.twig` (inclus à la fois pour les admins et pour un simple binioufous) avait une colonne "Actions" pointant vers des routes `/admin/*` sans être gardée par un `is_granted('ROLE_ADMIN')` dans le template : un binioufous cliquant sur sa propre ligne se prenait un refus d'accès. Depuis le même jour, un compte connecté qui déclenche un refus d'accès est redirigé vers `/desk` avec un message flash plutôt que de voir une page 403 brute (`AppAccessDeniedHandler`, cf. [[Developpeurs/Securite]]).
+- L'ancien bug "`/music/{id}` affiche des liens d'action à tout le monde" ne s'applique plus : `/music` n'a plus de route d'écriture depuis la fusion du gestionnaire de fichiers (2026-08-13), la gestion de la setlist passe par `/desk/files/music/setlist`, déjà protégé par la règle `ROLE_BINIOUFOUS`/`ROLE_ADMIN`.

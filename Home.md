@@ -21,6 +21,7 @@ Tu contribues au code du projet.
 - [[Developpeurs/Structure-du-projet]] : architecture générale
 - [[Developpeurs/Roles]] · [[Developpeurs/Entites]] · [[Developpeurs/Controleurs]] · [[Developpeurs/Formulaires]] · [[Developpeurs/Securite]] · [[Developpeurs/Composants]] · [[Developpeurs/Style-UI]] · [[Developpeurs/I18n]] : documentation par domaine
 - [[Developpeurs/Notes-Techniques]] : gotchas transverses (AssetMapper, cadrage 3D, CI)
+- [[Developpeurs/Deploiement]] : mettre en place et déployer sur un VPS
 - [[Developpeurs/Contribuer]] : conventions de contribution
 - [[Developpeurs/Roadmap]] : où en est le projet
 

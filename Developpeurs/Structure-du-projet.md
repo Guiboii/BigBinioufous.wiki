@@ -4,10 +4,10 @@
 
 ## Vue d'ensemble
 
-- Backend : Symfony 7.4 LTS, Doctrine ORM/DBAL, MySQL 5.7. Routes et mapping ORM en **attributs PHP natifs** (`#[Route]`, `#[ORM\Entity]`...), plus d'annotations docblock (`sensio/framework-extra-bundle` retiré, remplacé par les attributs core Symfony 6.2+).
-- Entités principales : `User` (membre, lié à un `Instrument` et plusieurs `Role`), `Role` (`ROLE_ADMIN`, `ROLE_COMPTA`, `ROLE_BINIOUFOUS`, `ROLE_MEMBER`, `ROLE_SIMPLE`, `ROLE_USER`), `Instrument`, `Artist`/`Track` (bibliothèque musicale). Détail complet : [[Developpeurs/Entites]].
-- Sécurité (`config/packages/security.yaml`) : `form_login`, provider Doctrine sur `User` (identifiant = email), `password_hashers` bcrypt. `/admin/*` réservé à `ROLE_ADMIN`, `/desk/*` réservé à `ROLE_USER`. Une inscription "Simple" est auto-validée ; les inscriptions Binioufous/Membre attendent une validation admin qui attribue le rôle. Détail complet : [[Developpeurs/Securite]] et [[Developpeurs/Roles]].
-- Frontend : Symfony AssetMapper (zéro build Node), jQuery/Bootstrap 4, Three.js (mascotte 3D, pages story/schedule/music), wavesurfer.js (lecteur musique). Points d'entrée déclarés dans `importmap.php`, sous `assets/<section>/`. Chaque template Twig appelle `{{ importmap([...]) }}`. Détail complet : [[Developpeurs/Style-UI]].
+- Backend : Symfony 7.4 LTS, Doctrine ORM/DBAL, MySQL. Routes et mapping ORM en **attributs PHP natifs** (`#[Route]`, `#[ORM\Entity]`...).
+- Entités principales : `User` (membre, lié à un `Instrument` et plusieurs `Role`), `Role` (**seuls 3 rôles existent** : `ROLE_ADMIN`, `ROLE_COMPTA`, `ROLE_BINIOUFOUS`), `Instrument`, `Folder`/`Document` (gestionnaire de fichiers façon Drive), `SetlistItem`/`Artist` (setlist publique), `AccountingDocument`/`Client`/`LedgerEntry` (comptabilité), `Event` (planning), `CarpoolOffer` (covoiturage), `Note`, `StorySection`. Détail complet : [[Developpeurs/Entites]].
+- Sécurité (`config/packages/security.yaml`) : `form_login`, provider Doctrine sur `User` (identifiant = email), `password_hashers` bcrypt, 2FA TOTP optionnelle pour `ROLE_ADMIN`. `/admin/*` réservé à `ROLE_ADMIN`, `/desk/*` réservé à `IS_AUTHENTICATED_FULLY` (un compte connecté, pas un rôle métier). L'inscription ne demande plus de rôle souhaité : elle crée un compte sans rôle, en attente de validation ; le rôle Binioufous se décide séparément. Détail complet : [[Developpeurs/Securite]] et [[Developpeurs/Roles]].
+- Frontend : Symfony AssetMapper (zéro build Node), jQuery/Bootstrap 4, Three.js (mascotte 3D, pages story/schedule/music), wavesurfer.js (lecteur musique), EasyMDE (édition Markdown des notes et de la page Histoire). Points d'entrée déclarés dans `importmap.php`, sous `assets/<section>/`. Chaque template Twig appelle `{{ importmap([...]) }}`. Détail complet : [[Developpeurs/Style-UI]].
 
 ## Fonctionnalités / routes principales
 
@@ -16,19 +16,23 @@
 | `/` | `HomeController` | Page d'accueil |
 | `/story`, `/story/mini` | `StoryController` | Page histoire de l'association + minisite |
 | `/schedule` | `ScheduleController` | Page planning |
+| `/music` | `MusicController` | Setlist publique |
 | `/join`, `/login`, `/register`, `/logout` | `LoginController` | Connexion, inscription, déconnexion |
-| `/desk` | `DeskController` | Tableau de bord membre : listes des admins, comptables, binioufous, membres, simples et inscriptions non validées |
-| `/desk/files` | `DeskController` | Gestionnaire de fichiers (musique, administratif, comptabilité) |
-| `/desk/profile` | `LoginController` | Édition du profil (photo, infos) |
-| `/desk/update-password` | `LoginController` | Changement de mot de passe |
+| `/desk` | `DeskController` | Tableau de bord membre |
+| `/desk/files/{space}` | `DeskController`, `FolderController`, `DocumentController`, `BulkActionController` | Gestionnaire de fichiers façon Drive (musique, administratif, comptabilité, autre) |
+| `/desk/files/music/setlist` | `SetlistController` | Gestion de la setlist publique |
+| `/desk/files/accounting/*` | `AccountingController` | Devis, factures, clients, trésorerie |
+| `/desk/carpool` | `CarpoolController` | Covoiturage pour un événement à venir |
+| `/desk/notes` | `NoteController` | Notes de bureau/conseil |
+| `/desk/profile`, `/desk/update-password` | `LoginController` | Édition du profil, changement de mot de passe |
+| `/desk/profile/2fa` | `TwoFactorController` | Activation/désactivation de la 2FA admin |
 | `/admin/valid` | `AdminController` | Liste des inscriptions à valider |
-| `/admin/{wish}/{slug}/valid` | `AdminController` | Validation d'une inscription (attribution du rôle demandé) |
-| `/admin/user/{slug}` | `AdminController` | Fiche / édition d'un utilisateur |
+| `/admin/{slug}/valid` | `AdminController` | Validation d'une inscription (ne donne plus de rôle, cf. [[Developpeurs/Roles]]) |
+| `/admin/user/{slug}` | `AdminController` | Fiche / édition d'un utilisateur, promotion/retrait de rôle |
 | `/admin/event` | `EventController` | Gestion du planning (CRUD événements) |
-| `/accountant` | `AccountantController` | Espace comptabilité |
-| `/music`, `/music/new`, `/music/{id}`, `/music/{id}/edit` | `TrackController` | CRUD des morceaux (upload mp3) |
+| `/admin/story` | `StorySectionController` | Gestion du contenu de la page Histoire |
 
-Liste exhaustive de toutes les routes, y compris celles du gestionnaire de fichiers et des voix : [[Developpeurs/Controleurs]].
+Liste exhaustive de toutes les routes, contrôleur par contrôleur : [[Developpeurs/Controleurs]].
 
 ## Cas particulier : la minisite Histoire, deux rôles selon le contexte
 
@@ -41,5 +45,6 @@ Détail technique complet : [[Developpeurs/Style-UI]]. Point de vue utilisateur�
 ## Pour aller plus loin
 
 - Gotchas transverses (AssetMapper, cadrage 3D, branches/CI) : [[Developpeurs/Notes-Techniques]]
+- Déploiement VPS : [[Developpeurs/Deploiement]]
 - Historique et priorités du projet : [[Developpeurs/Roadmap]]
 - Documentation par domaine : [[Developpeurs/Roles]], [[Developpeurs/Entites]], [[Developpeurs/Controleurs]], [[Developpeurs/Formulaires]], [[Developpeurs/Securite]], [[Developpeurs/Composants]], [[Developpeurs/Style-UI]], [[Developpeurs/I18n]]

@@ -15,19 +15,17 @@ Objectif du projet : remettre BigBinioufous dans un état correct pour 2026, et 
 | 4. Système de traduction (i18n) | fr/en/br, extraction des textes en dur vers `translations/*.yaml` | [[Developpeurs/I18n]] |
 | 5. Passage page par page (code + UX) | Navbar, Histoire (+ minisite terminal), Musique (lecteur wavesurfer réparé), Planning (vrai calendrier + CRUD événements), Rejoindre/Inscription (flux clarifié) : audit accessibilité global sur toutes les pages publiques | [[Developpeurs/Style-UI]], [[Utilisateurs/Fonctionnalites]] |
 | 6. Pages par rôle | Passe code + UX sur les vues desk/admin/comptabilité : navbar admin responsive, alignement des tableaux, correctifs multi-rôles | [[Developpeurs/Roles]] |
-| 7. Nouvelles fonctionnalités (en cours) | Markdown pour la page Histoire, espace fichiers façon Drive (Musique/Administratif/Comptabilité) avec déplacement et anti-cycle | [[Utilisateurs/Fonctionnalites]] |
+| 7. Nouvelles fonctionnalités | Markdown pour la page Histoire, espace fichiers façon Drive (Musique/Administratif/Comptabilité/Autre) avec déplacement et anti-cycle, notes de bureau, 2FA admin | [[Utilisateurs/Fonctionnalites]] |
+| 8. Comptabilité, covoiturage, déploiement | Devis/factures/trésorerie (`AccountingController`), covoiturage par événement (`CarpoolController`), premier déploiement VPS réel + secrets GitHub Actions posés | [[Utilisateurs/Fonctionnalites]], [[Developpeurs/Deploiement]] |
 
 ## En cours / à venir (voir `ROADMAP.md` pour le détail à jour)
 
-- Emails fonctionnels (`MAILER_DSN` pas encore configuré, formulaires de contact non fonctionnels)
-- Espace administratif : outil de prise de notes
-- Espace comptabilité : devis, factures, suivi de trésorerie
-- Covoiturage pour les dates éloignées
-- Secrets de déploiement à créer côté GitHub (étape manuelle)
+- Emails : le circuit (contact, inscription, validation) est en place côté code, `MAILER_DSN` à poser par environnement (voir [[Developpeurs/Deploiement]]).
+- Audit d'accessibilité à étendre aux pages ajoutées récemment (comptabilité, covoiturage, notes).
 
 ## Dette technique connue
 
-- Outillage `doctrine:migrations` fragile sur la base locale actuelle (`MetadataStorageError`), contournement par `ALTER TABLE` manuel documenté au cas par cas dans `ROADMAP.md`.
-- `/music/{id}` affiche des liens d'action à des visiteurs qui n'ont pas le rôle pour les utiliser (cf. [[Developpeurs/Roles]], section "Points d'attention").
+- Outillage `doctrine:migrations` fragile sur la base locale actuelle (`MetadataStorageError`), contournement par `ALTER TABLE`/`doctrine:schema:update --force --complete` documenté au cas par cas.
 - Cadrage de l'overlay du calendrier `/schedule` toujours en vw/vh, jamais recalé en vraie projection 3D→2D (cf. [[Developpeurs/Notes-Techniques]]).
 - `#waveform` (lecteur Musique) reste un widget non opérable au clavier (pas de seek clavier).
+- `LoginController::updatePassword` : un ancien mot de passe erroné retombe silencieusement sur le formulaire, sans message d'erreur (cf. [[Developpeurs/Controleurs]]).
